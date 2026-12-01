@@ -1,0 +1,113 @@
+{
+  "kind": "interleave-replay",
+  "schemaVersion": 1,
+  "scenarioId": "checkout",
+  "fingerprint": "ca982afe",
+  "variant": "buggy",
+  "schedule": [
+    "ada",
+    "lin",
+    "ada",
+    "lin"
+  ],
+  "expected": {
+    "initial": {
+      "stock": 1,
+      "orders": [],
+      "declined": []
+    },
+    "events": [
+      {
+        "index": 1,
+        "actor": "ada",
+        "actorLabel": "Ada",
+        "step": "read",
+        "label": "Read availability",
+        "state": {
+          "stock": 1,
+          "orders": [],
+          "declined": []
+        },
+        "checks": [
+          {
+            "name": "Tickets cannot be created",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "actor": "lin",
+        "actorLabel": "Lin",
+        "step": "read",
+        "label": "Read availability",
+        "state": {
+          "stock": 1,
+          "orders": [],
+          "declined": []
+        },
+        "checks": [
+          {
+            "name": "Tickets cannot be created",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "actor": "ada",
+        "actorLabel": "Ada",
+        "step": "reserve",
+        "label": "Reserve ticket",
+        "state": {
+          "stock": 0,
+          "orders": [
+            "Ada"
+          ],
+          "declined": []
+        },
+        "checks": [
+          {
+            "name": "Tickets cannot be created",
+            "pass": true
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "actor": "lin",
+        "actorLabel": "Lin",
+        "step": "reserve",
+        "label": "Reserve ticket",
+        "state": {
+          "stock": 0,
+          "orders": [
+            "Ada",
+            "Lin"
+          ],
+          "declined": []
+        },
+        "checks": [
+          {
+            "name": "Tickets cannot be created",
+            "pass": false
+          }
+        ]
+      }
+    ],
+    "final": {
+      "stock": 0,
+      "orders": [
+        "Ada",
+        "Lin"
+      ],
+      "declined": []
+    },
+    "failure": {
+      "index": 4,
+      "invariant": "Tickets cannot be created",
+      "message": "Two orders were accepted for one ticket."
+    },
+    "verdict": "failure"
+  }
+}

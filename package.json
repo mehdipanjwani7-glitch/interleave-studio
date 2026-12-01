@@ -1,0 +1,45 @@
+{
+  "name": "interleave-studio",
+  "version": "0.1.0",
+  "description": "Find the execution order that breaks your code. Replay it against the fix.",
+  "type": "module",
+  "bin": {
+    "interleave": "bin/interleave.mjs"
+  },
+  "exports": {
+    ".": "./src/engine.mjs",
+    "./scenarios": "./src/scenarios.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "demo": "node bin/interleave.mjs demo checkout --compare --html media/checkout-report.html --force",
+    "check": "node --check src/engine.mjs && node --check src/scenarios.mjs && node --check web/app.mjs && npm test && npm run build"
+  },
+  "files": [
+    "src",
+    "bin",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "author": "Muhammad Mehdi",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mehdipanjwani7-glitch/interleave-studio.git"
+  },
+  "homepage": "https://mehdipanjwani7-glitch.github.io/interleave-studio/",
+  "keywords": [
+    "concurrency",
+    "race-conditions",
+    "model-checking",
+    "debugging",
+    "visualization",
+    "testing"
+  ]
+}

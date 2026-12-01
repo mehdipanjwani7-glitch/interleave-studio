@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Find the execution order that breaks concurrent code. Replay the same schedule against a fix. A local, open-source visual workbench and zero-dependency CLI.">
+  <meta name="theme-color" content="#172542">
+  <meta property="og:title" content="Interleave Studio — same code, wrong order.">
+  <meta property="og:description" content="Two green requests. One broken result. Find the counterexample, replay it against the fix, and export the evidence.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+  <title>Interleave Studio — same code, wrong order.</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a href="./" class="brand" aria-label="Interleave Studio home"><img src="./mark.svg" width="32" height="32" alt=""><span>interleave<span class="brand-light"> / studio</span></span></a>
+    <nav aria-label="Main navigation"><a href="#workbench">Playground</a><a href="#how">How it works</a><a class="github" href="https://github.com/mehdipanjwani7-glitch/interleave-studio" target="_blank" rel="noopener">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow"><span class="signal"></span> THE EXECUTION-ORDER LABORATORY</p><h1>Same code.<br><span>Wrong order.</span></h1></div>
+      <div class="hero-copy"><p>The bug isn’t always in what happens.<br>Sometimes it’s in <em>what happens first.</em></p><p class="muted">Find the breaking order. Replay it against a fix.<br>Keep an executable record of what you checked.</p><div class="hero-tags"><span>Local</span><span>No API keys</span><span>Open source</span></div></div>
+      <div class="thread-art" aria-hidden="true"><svg viewBox="0 0 300 150"><path d="M0 30H85Q110 30 130 75T175 120H300"/><path d="M0 120H85Q110 120 130 75T175 30H300"/><circle cx="130" cy="75" r="17"/><path d="m125 70 10 10m0-10-10 10"/></svg></div>
+    </section>
+
+    <section class="laboratory" id="workbench" aria-label="Execution order workbench">
+      <aside class="scenario-sidebar"><div class="sidebar-title">PICK A FAILURE<span>5 MODELS</span></div><div id="cases" class="case-list"></div><div class="own-code"><span class="tiny-label">BRING YOUR OWN BUG</span><p>Small checkpoints.<br>Your actual functions.</p><button id="model-help" type="button">Write a model <span>↗</span></button></div></aside>
+      <div class="workbench">
+        <div class="case-heading"><div><p id="category" class="eyebrow"></p><h2 id="case-title"></h2><p id="case-subtitle" class="muted"></p></div><button class="primary" id="find" type="button"><span>↯</span> Replay failure</button></div>
+        <div class="coverage-bar"><span><span class="green-dot"></span> <strong id="coverage"></strong></span><span>Every order in this finite model<span class="scope-tooltip"> · not a production-code guarantee</span></span></div>
+        <div class="comparison">
+          <section class="implementation before"><div class="panel-heading"><div><span class="variant-label">BEFORE</span><span class="verdict-pill bad" id="before-result"></span></div><button class="code-toggle" data-code="buggy" type="button" aria-label="View before pattern">&lt;/&gt;</button></div><div id="before-view" class="state-view"></div><p id="before-check" class="invariant-status"></p></section>
+          <section class="implementation after"><div class="panel-heading"><div><span class="variant-label">AFTER</span><span class="verdict-pill good" id="after-result"></span></div><button class="code-toggle" data-code="fixed" type="button" aria-label="View fixed pattern">&lt;/&gt;</button></div><div id="after-view" class="state-view"></div><p id="after-check" class="invariant-status"></p></section>
+        </div>
+
+        <div class="timeline-heading"><div><span class="tiny-label">ONE ORDER. BOTH IMPLEMENTATIONS.</span><h3>Follow the crossing.</h3></div><label class="order-label">Execution order<select id="order" aria-label="Choose execution order"></select></label></div>
+        <div id="timeline" class="timeline" aria-label="Execution timeline"></div>
+        <div class="transport"><button id="reset" type="button" aria-label="Rewind to start">↶</button><button id="previous" type="button" aria-label="Previous checkpoint">←</button><button id="play" class="play" type="button">▶ Play</button><button id="next" type="button" aria-label="Next checkpoint">→</button><input id="scrubber" type="range" min="0" value="0" aria-label="Current checkpoint"><span id="step-count" class="step-count"></span></div>
+        <div class="event-strip"><span id="step-number">START</span><p id="event-description"></p></div>
+        <div class="lesson"><span>↳</span><p id="lesson"></p></div>
+        <div class="export-bar"><span>Take the evidence with you.</span><div><button id="share" type="button">Copy replay link ↗</button><button id="export" type="button">Export replay ↓</button><button id="report" type="button">Offline report ↓</button><button id="import" type="button">Open replay ↑</button><input id="replay-file" type="file" accept=".json,application/json" hidden></div></div>
+        <p id="notice" class="notice" role="status" aria-live="polite"></p>
+        <input id="share-fallback" class="share-fallback" aria-label="Replay link to copy" readonly hidden>
+      </div>
+    </section>
+
+    <section class="how" id="how"><div><p class="eyebrow">SMALL MODEL. SPECIFIC EVIDENCE.</p><h2>Make “sometimes”<br>happen on purpose.</h2><p>These examples execute JavaScript functions at explicit checkpoints. The explorer tries every order that preserves each actor’s own sequence, within its stated budget.</p></div><ol><li><strong>Mark the boundaries.</strong><span>Put a checkpoint where an async operation, shared read, or commit can let other work run.</span></li><li><strong>State what must stay true.</strong><span>No overselling. No stale search results. No revived session after logout.</span></li><li><strong>Find, replay, compare.</strong><span>Inspect an actual failing trace. Run the fixed model through the same schedules. Export states you can verify again.</span></li></ol></section>
+    <section class="terminal-section"><div><p class="eyebrow">ZERO RUNTIME DEPENDENCIES</p><h2>The same engine.<br>In your terminal.</h2><p>Use the included examples or load a trusted local JavaScript module. Output JSON, verified replays, and self-contained HTML reports.</p><a href="https://github.com/mehdipanjwani7-glitch/interleave-studio#quick-start" target="_blank" rel="noopener">Read the quick start ↗</a></div><pre><span class="terminal-comment"># From a clone. No npm install needed.</span>
+node bin/interleave.mjs demo checkout --compare
+
+<span class="terminal-dim">INTERLEAVE · One ticket. Two successful checkouts.</span>
+<span class="terminal-red">Before: FAILURE · 4 failing / 6 checked</span>
+<span class="terminal-green">After:  PASS    · 0 failing / 6 checked</span>
+
+<span class="terminal-comment"># Keep a replay and an offline report.</span>
+node bin/interleave.mjs check my-model.mjs \
+  --compare --replay trace.json --html report.html</pre></section>
+    <footer><a class="brand" href="./">interleave / studio</a><p>Checks the model you supply, not uninstrumented production code.<br>Incomplete searches stay inconclusive. No account, model API, or telemetry.</p><a href="https://github.com/mehdipanjwani7-glitch/interleave-studio/blob/main/LICENSE" target="_blank" rel="noopener">MIT · v0.1.0 ↗</a></footer>
+  </main>
+  <dialog id="code-dialog"><div class="dialog-heading"><h2 id="dialog-title"></h2><button id="close-dialog" type="button" aria-label="Close dialog">×</button></div><p id="dialog-description"></p><pre id="dialog-code"></pre><a href="https://github.com/mehdipanjwani7-glitch/interleave-studio/blob/main/src/scenarios.mjs" target="_blank" rel="noopener">Read the executable models ↗</a></dialog>
+</body>
+</html>
