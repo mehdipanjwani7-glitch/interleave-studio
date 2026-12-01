@@ -10,6 +10,8 @@ A dependency-free JavaScript concurrency explorer with an interactive before/aft
 
 Two buyers see the last ticket. Both check out. The buggy model accepts two orders in **4 of its 6 possible execution orders**. The fixed model accepts at most one in all 6. The playground executes the step functions to calculate those results; the timeline shows the actual recorded states.
 
+![The real playground comparing an overselling schedule before and after the fix](media/playground.jpg)
+
 ## Try it in 30 seconds
 
 1. [Open the playground](https://mehdipanjwani7-glitch.github.io/interleave-studio/).
